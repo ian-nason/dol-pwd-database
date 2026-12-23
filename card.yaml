@@ -1,0 +1,59 @@
+repo: Nason/dol-pwd-database
+file: dol_pwd.duckdb
+dataset_id: dol-pwd
+pretty_name: DOL prevailing wage determinations and disclosed worksites (FY2026 Q4 + FY2025 Q4 editions)
+license: other
+license_name: us-government-public-domain
+license_link: https://www.dol.gov/agencies/eta/foreign-labor/performance
+tags: [dol, oflc, prevailing-wage, eta-9141, pwd, worksites, lca, eta-9035, h-1b, perm, h-2b, wages, public-data, duckdb]
+size_category: 1M<n<10M
+alias: db
+intro: |
+  U.S. Department of Labor, Office of Foreign Labor Certification public
+  disclosure data as one queryable DuckDB: **prevailing wage determinations**
+  (Form ETA-9141) at their native case+release grain, the **PW Appendix A
+  additional-worksite addendum**, and the **LCA (Form ETA-9035) disclosed
+  worksites** with per-site worker counts and wages.
+
+  Two explicitly labeled editions are carried side by side - `FY2026_Q4` and
+  the prior comparison vintage `FY2025_Q4` - in separate tables (no merging,
+  no deduplication across vintages). OFLC Q4 disclosure files are
+  FY-cumulative: each covers October 1 through September 30 of its fiscal
+  year (stated in the record layouts and proven in-build from decision-date
+  spans stored in the `editions` table). A case can legitimately appear in
+  both editions when it had decisions in both reporting periods.
+
+  Fields are preserved verbatim from the workbooks (including blanks,
+  Excel error literals such as `#NAME?`, and zero-padded ZIP codes exactly
+  as published); populated fields are never cast to NULL. OFLC decision
+  dates are typed DATE. Worksite tables carry `source_row` (workbook row)
+  and `worksite_seq` (within-case sequence in file order).
+
+  **Caveats:** a PWD case number (`P-...`) and a later LCA or PERM case
+  number are different identifiers; link across programs only through a
+  documented cross-reference (`pw_tracking_number` on LCA worksites, where
+  populated) or by cohort comparison - never by inferring a case match from
+  similar wages. Employer-identity matching is out of scope for this
+  release. Counts of worksite rows are not counts of workers: use
+  `worksite_workers` (LCA) at the site grain.
+quick_start_sql: |
+  -- A multi-site LCA case: per-site workers and wages, in filing order
+  SELECT case_number, worksite_seq, worksite_city, worksite_state,
+         worksite_workers, wage_rate_of_pay_from, prevailing_wage, pw_unit_of_pay
+  FROM lca_worksites_fy2026q4
+  WHERE case_number IN (
+    SELECT case_number FROM lca_worksites_fy2026q4
+    GROUP BY 1 HAVING COUNT(*) >= 3 LIMIT 1)
+  ORDER BY worksite_seq;
+footer: |
+  **Source:** U.S. Department of Labor, Employment and Training
+  Administration, Office of Foreign Labor Certification public disclosure
+  files (https://www.dol.gov/agencies/eta/foreign-labor/performance):
+  PW_Disclosure_Data, PW_Worksites and LCA_Worksites workbooks for FY2026 Q4
+  and FY2025 Q4, verified byte-for-byte against the hash lock in the build
+  repository (six workbooks + six record layouts + the disclosure index,
+  13/13 SHA-256, 614,704,571 bytes). DOL public disclosure data are US
+  government public domain; this dataset is not endorsed by DOL.
+
+  Build pipeline, hash locks, QA gates and tests:
+  https://github.com/ian-nason/dol-pwd-database

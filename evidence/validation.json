@@ -1,0 +1,110 @@
+{
+  "built_utc": "2026-12-23T23:11:00.097207+00:00",
+  "stats": {
+    "pw_determinations_fy2026q4": {
+      "rows": 991774,
+      "error_cells": 121,
+      "error_cell_refs": [
+        "BP4395:#NAME?",
+        "CQ5331:#NAME?",
+        "CV9884:#NAME?",
+        "CV9886:#NAME?",
+        "CV9887:#NAME?",
+        "BH15721:#NAME?",
+        "BP16452:#NAME?",
+        "CQ18164:#NAME?",
+        "CV20523:#NAME?",
+        "CV20524:#NAME?",
+        "CV20526:#NAME?",
+        "CV20530:#NAME?",
+        "CV20531:#NAME?",
+        "CV20534:#NAME?",
+        "CV20535:#NAME?",
+        "CV20538:#NAME?",
+        "CV20540:#NAME?",
+        "CV20544:#NAME?",
+        "CV20545:#NAME?",
+        "CV20550:#NAME?"
+      ]
+    },
+    "pw_worksites_fy2026q4": {
+      "rows": 204912,
+      "error_cells": 0,
+      "error_cell_refs": []
+    },
+    "lca_worksites_fy2026q4": {
+      "rows": 832878,
+      "error_cells": 1,
+      "error_cell_refs": [
+        "F209382:#NAME?"
+      ]
+    },
+    "pw_determinations_fy2025q4": {
+      "rows": 985032,
+      "error_cells": 159,
+      "error_cell_refs": [
+        "CQ1659:#NAME?",
+        "BP3488:#NAME?",
+        "BP4198:#NAME?",
+        "CQ7789:#NAME?",
+        "L9788:#NAME?",
+        "CQ12590:#NAME?",
+        "CQ17066:#NAME?",
+        "CQ22577:#NAME?",
+        "DV23134:#NAME?",
+        "CQ23712:#NAME?",
+        "CQ23921:#NAME?",
+        "CQ25018:#NAME?",
+        "CQ25957:#NAME?",
+        "CQ28922:#NAME?",
+        "CQ30809:#NAME?",
+        "CQ32026:#NAME?",
+        "CQ32594:#NAME?",
+        "CQ34843:#NAME?",
+        "CQ35039:#NAME?",
+        "CQ37329:#NAME?"
+      ]
+    },
+    "pw_worksites_fy2025q4": {
+      "rows": 163477,
+      "error_cells": 0,
+      "error_cell_refs": []
+    },
+    "lca_worksites_fy2025q4": {
+      "rows": 897289,
+      "error_cells": 5,
+      "error_cell_refs": [
+        "U155992:#NAME?",
+        "D449159:#NAME?",
+        "F474854:#NAME?",
+        "F643627:#NAME?",
+        "F867530:#NAME?"
+      ]
+    }
+  },
+  "spans": {
+    "FY2026_Q4": {
+      "min_decision": "2025-02-26",
+      "max_decision": "2026-09-30",
+      "rows_decided_outside_fy": 0
+    },
+    "FY2025_Q4": {
+      "min_decision": "2023-03-20",
+      "max_decision": "2025-09-30",
+      "rows_decided_outside_fy": 0
+    }
+  },
+  "pw_linkage": {
+    "FY2026_Q4": {
+      "pw_worksite_rows": 204912,
+      "unmatched_to_determinations": 0
+    },
+    "FY2025_Q4": {
+      "pw_worksite_rows": 163477,
+      "unmatched_to_determinations": 0
+    }
+  },
+  "gates": {
+    "failures": 2
+  }
+}

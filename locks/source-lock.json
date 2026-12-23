@@ -1,0 +1,113 @@
+{
+ "derived_from": {
+  "note": "downloaded directly from dol.gov by run-20261223-fable lane atlas; HTTP 200 plain client; sizes matched Content-Length exactly"
+ },
+ "source_dir": "/mnt/c/Users/ignna/datapond-host-scratch/run-20261223-fable/atlas/raw",
+ "file_count": 13,
+ "total_bytes": 614704571,
+ "files": [
+  {
+   "file": "PW_Disclosure_Data_FY2026_Q4.xlsx",
+   "url": "https://www.dol.gov/media/PW_Disclosure_Data_FY2026_Q4.xlsx",
+   "sha256": "c10973ea734155060dbbee7d2ee5a2ea2ff8cfc6a097b5d8f59bb571400c3f9b",
+   "bytes": 198395350,
+   "retrieved_utc": "2026-12-23T19:47:00+00:00",
+   "etag": "\"c542374fa250ad5e50dff730deda6924:1794494801.88305\"",
+   "last_modified": "Thu, 12 Nov 2026 14:46:41 GMT"
+  },
+  {
+   "file": "PW_Worksites_FY2026_Q4.xlsx",
+   "url": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/FY26Q4/PW_Worksites_FY2026_Q4.xlsx",
+   "sha256": "9769d045765bb87f9d2bede6d1ccc7e88875536a22d486de6dc62525b946af5f",
+   "bytes": 9163155,
+   "retrieved_utc": "2026-12-23T19:47:00+00:00",
+   "etag": "\"6af5cd18-8bd193\"",
+   "last_modified": "Thu, 12 Nov 2026 14:28:40 GMT"
+  },
+  {
+   "file": "LCA_Worksites_FY2026_Q4.xlsx",
+   "url": "https://www.dol.gov/media/LCA_Worksites_FY2026_Q4.xlsx",
+   "sha256": "ffbf3db9b961f4ca290f152d8d04a66ac4d217a7bc74c9e4200316ffc47e5eab",
+   "bytes": 83502569,
+   "retrieved_utc": "2026-12-23T19:47:00+00:00",
+   "etag": "\"5e3e62ef1d7ade03ff1ab343d8f3af30:1794494768.854023\"",
+   "last_modified": "Thu, 12 Nov 2026 14:46:08 GMT"
+  },
+  {
+   "file": "PW_Disclosure_Data_FY2025_Q4.xlsx",
+   "url": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/PW_Disclosure_Data_FY2025_Q4.xlsx",
+   "sha256": "af52aceba934bc331aed8fed40c94527d255ac2cdcec803d5cccd4c64fb3ad4c",
+   "bytes": 222074975,
+   "retrieved_utc": "2026-12-23T19:47:00+00:00",
+   "etag": "\"69442231-d3c985f\"",
+   "last_modified": "Thu, 18 Dec 2025 15:48:01 GMT"
+  },
+  {
+   "file": "PW_Worksites_FY2025_Q4.xlsx",
+   "url": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/PW_Worksites_FY2025_Q4.xlsx",
+   "sha256": "84e00350341c4aa15a1f79fcf3c72f6b58fe5be50320f398eaf1abc7b2720ebf",
+   "bytes": 7488010,
+   "retrieved_utc": "2026-12-23T19:47:00+00:00",
+   "etag": "\"694421f2-72420a\"",
+   "last_modified": "Thu, 18 Dec 2025 15:46:58 GMT"
+  },
+  {
+   "file": "LCA_Worksites_FY2025_Q4.xlsx",
+   "url": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/LCA_Worksites_FY2025_Q4.xlsx",
+   "sha256": "87f012902dbadbd14c98be65d498e3ca9ea66490d35b865d171228e538b153d8",
+   "bytes": 92635388,
+   "retrieved_utc": "2026-12-23T19:47:00+00:00",
+   "etag": "\"694421ec-58580fc\"",
+   "last_modified": "Thu, 18 Dec 2025 15:46:52 GMT"
+  },
+  {
+   "file": "PW_Record_Layout_FY2026_Q4.pdf",
+   "url": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/FY26Q4/PW_Record_Layout_FY2026_Q4.pdf",
+   "sha256": "dbef81e79c7582a8604cf23a7d0e9cc501a22fb66a34b75d9584153a0320e90e",
+   "bytes": 240594,
+   "retrieved_utc": "2026-12-23T19:47:00+00:00"
+  },
+  {
+   "file": "PW_Worksites_Record_Layout_FY2026_Q4.pdf",
+   "url": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/FY26Q4/PW_Worksites_Record_Layout_FY2026_Q4.pdf",
+   "sha256": "9c8fa21451ce394036854ad0a37f04089ab180cfa086f5b16f5ce9a439009781",
+   "bytes": 176046,
+   "retrieved_utc": "2026-12-23T19:47:00+00:00"
+  },
+  {
+   "file": "LCA_Worksites_Record_Layout_FY2026_Q4.pdf",
+   "url": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/FY26Q4/LCA_Worksites_Record_Layout_FY2026_Q4.pdf",
+   "sha256": "df5a611b3ec6c8c27f241b03024dae4db3cdb4968dd6ca274936c4e67595993e",
+   "bytes": 182409,
+   "retrieved_utc": "2026-12-23T19:47:00+00:00"
+  },
+  {
+   "file": "PW_Record_Layout_FY2025_Q4.pdf",
+   "url": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/PW_Record_Layout_FY2025_Q4.pdf",
+   "sha256": "9aff8c1e57c5c6cd0e2c70f975f1756ecd2acb2af91ee46ddb06465ed0615735",
+   "bytes": 188203,
+   "retrieved_utc": "2026-12-23T19:47:00+00:00"
+  },
+  {
+   "file": "PW_Worksites_Record_Layout_FY2025_Q4.pdf",
+   "url": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/PW_Worksites_Record_Layout_FY2025_Q4.pdf",
+   "sha256": "0d02671b916e98447974c4f17983945652c089fb8e770f3b51a873b46ba59792",
+   "bytes": 134090,
+   "retrieved_utc": "2026-12-23T19:47:00+00:00"
+  },
+  {
+   "file": "LCA_Worksites_Record_Layout_FY2025_Q4.pdf",
+   "url": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/LCA_Worksites_Record_Layout_FY2025_Q4.pdf",
+   "sha256": "ffad3b30ec43b2202e7d45fb90cca82c762820d1f6ab1a04af4a914136ea7cb3",
+   "bytes": 140563,
+   "retrieved_utc": "2026-12-23T19:47:00+00:00"
+  },
+  {
+   "file": "performance_index.html",
+   "url": "https://www.dol.gov/agencies/eta/foreign-labor/performance",
+   "sha256": "0866f62ec16ef907d6b9243d02210797ee51a3b0618a60c28c7139d4b9663689",
+   "bytes": 383219,
+   "retrieved_utc": "2026-12-23T19:47:00+00:00"
+  }
+ ]
+}
