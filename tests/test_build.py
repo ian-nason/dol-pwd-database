@@ -59,14 +59,34 @@ def test_views_are_exact_unions(con):
         assert eds == {"FY2026_Q4", "FY2025_Q4"}
 
 
-def test_decision_dates_typed_and_in_fy(con):
+def test_decision_dates_typed_and_inclusion_rule(con):
+    # The file's inclusion rule: the date of EITHER the initial determination
+    # OR a post-determination decision falls within the reporting period, so
+    # an individual decision date may precede the FY; every row must have at
+    # least one decision event inside the window (or no decision at all, e.g.
+    # withdrawals processed without dates are not in scope of this rule).
     for t, fy in [("pw_determinations_fy2026q4", 2026), ("pw_determinations_fy2025q4", 2025)]:
         typ, = con.execute(
             "SELECT data_type FROM information_schema.columns WHERE table_name=? "
             "AND column_name='determination_date'", [t]).fetchone()
         assert typ == "DATE", (t, typ)
-        lo, hi = con.execute(f'SELECT MIN(determination_date), MAX(determination_date) FROM "{t}"').fetchone()
-        assert lo.isoformat() >= f"{fy-1}-10-01" and hi.isoformat() <= f"{fy}-09-30", (t, lo, hi)
+        outside, with_dec = con.execute(f'''
+            WITH d AS (SELECT GREATEST(
+                    COALESCE(determination_date, DATE '0001-01-01'),
+                    COALESCE(redetermination_date, DATE '0001-01-01'),
+                    COALESCE(center_director_review_date, DATE '0001-01-01'),
+                    COALESCE(withdrawal_date, DATE '0001-01-01')) AS last_dec,
+                LEAST(
+                    COALESCE(determination_date, DATE '9999-12-31'),
+                    COALESCE(redetermination_date, DATE '9999-12-31'),
+                    COALESCE(center_director_review_date, DATE '9999-12-31'),
+                    COALESCE(withdrawal_date, DATE '9999-12-31')) AS first_dec
+                FROM "{t}")
+            SELECT COUNT(*) FILTER (WHERE last_dec > DATE '0001-01-01'
+                       AND (last_dec < DATE '{fy-1}-10-01' OR first_dec > DATE '{fy}-09-30')),
+                   COUNT(*) FILTER (WHERE last_dec > DATE '0001-01-01')
+            FROM d''').fetchone()
+        assert outside == 0 and with_dec > 0, (t, outside, with_dec)
 
 
 def test_worksite_seq_conserves(con):
@@ -95,10 +115,13 @@ def test_error_literals_preserved(con, validation):
     for t in TABLES:
         cols = [r[1] for r in con.execute(f'PRAGMA table_info("{t}")').fetchall()
                 if r[2] == "VARCHAR"]
-        pred = " OR ".join(f'"{c}" IN (\'#NAME?\',\'#REF!\',\'#VALUE!\',\'#DIV/0!\',\'#N/A\')' for c in cols)
-        h, = con.execute(f'SELECT COUNT(*) FROM "{t}" WHERE {pred}').fetchone()
+        expr = " + ".join(
+            f"COUNT(*) FILTER (WHERE \"{c}\" IN ('#NAME?','#REF!','#VALUE!','#DIV/0!','#N/A'))"
+            for c in cols)
+        h, = con.execute(f'SELECT {expr} FROM "{t}"').fetchone()
         hits += h
-    assert hits >= total_err > 0 or total_err == 0, (hits, total_err)
+    # cell-level counts must reproduce the parser's error-cell count exactly
+    assert hits == total_err > 0, (hits, total_err)
 
 
 def test_zip_codes_keep_leading_zeros(con):

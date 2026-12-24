@@ -1,0 +1,124 @@
+
+  dol-pwd build gates:
+    [PASS] lock PW_Disclosure_Data_FY2026_Q4.xlsx  (bytes 198395350 vs 198395350, sha ok)
+    [PASS] lock PW_Worksites_FY2026_Q4.xlsx  (bytes 9163155 vs 9163155, sha ok)
+    [PASS] lock LCA_Worksites_FY2026_Q4.xlsx  (bytes 83502569 vs 83502569, sha ok)
+    [PASS] lock PW_Disclosure_Data_FY2025_Q4.xlsx  (bytes 222074975 vs 222074975, sha ok)
+    [PASS] lock PW_Worksites_FY2025_Q4.xlsx  (bytes 7488010 vs 7488010, sha ok)
+    [PASS] lock LCA_Worksites_FY2025_Q4.xlsx  (bytes 92635388 vs 92635388, sha ok)
+  loading PW_Disclosure_Data_FY2026_Q4.xlsx -> pw_determinations_fy2026q4
+    [PASS] pw_determinations_fy2026q4: no interior all-empty rows  (0)
+    [PASS] pw_determinations_fy2026q4: trailing phantom rows dropped (785,298)  (styled rows with no values after the last data row)
+    [PASS] pw_determinations_fy2026q4: no fractional date serials  (0)
+    [PASS] pw_determinations_fy2026q4: single sheet  (None)
+    [PASS] pw_determinations_fy2026q4: Excel error literals preserved verbatim (121)  (BP4395:#NAME?; CQ5331:#NAME?; CV9884:#NAME?; CV9886:#NAME?; CV9887:#NAME?; BH15721:#NAME?; BP16452:#NAME?; CQ18164:#NAME?)
+    streamed 206,476 rows from PW_Disclosure_Data_FY2026_Q4.xlsx in 111s
+    [PASS] pw_determinations_fy2026q4: row count 206,476 == read_xlsx  (read_xlsx 206,476)
+    [PASS] pw_determinations_fy2026q4: distinct case_number 206,476  (read_xlsx 206,476)
+    [PASS] pw_determinations_fy2026q4: per-column non-null counts match (128 cols)  (mismatch: [])
+    [PASS] pw_determinations_fy2026q4: pwd_wage_rate castable count+sum match  (mine n=199408 sum=19752745380.670074; read_xlsx n=199408 sum=19752745380.66976)
+    [PASS] pw_determinations_fy2026q4: alt_pwd_wage_rate castable count+sum match  (mine n=31498 sum=4409345155.799999; read_xlsx n=31498 sum=4409345155.799999)
+    [PASS] pw_determinations_fy2026q4: source_row contiguous 2..206477  (min 2 max 206477 distinct 206476)
+  loading PW_Worksites_FY2026_Q4.xlsx -> pw_worksites_fy2026q4
+    [PASS] pw_worksites_fy2026q4: no interior all-empty rows  (0)
+    [PASS] pw_worksites_fy2026q4: trailing phantom rows dropped (0)  (styled rows with no values after the last data row)
+    [PASS] pw_worksites_fy2026q4: no fractional date serials  (0)
+    [PASS] pw_worksites_fy2026q4: single sheet  (None)
+    [PASS] pw_worksites_fy2026q4: Excel error literals preserved verbatim (0)
+    streamed 204,912 rows from PW_Worksites_FY2026_Q4.xlsx in 6s
+    [PASS] pw_worksites_fy2026q4: row count 204,912 == read_xlsx  (read_xlsx 204,912)
+    [PASS] pw_worksites_fy2026q4: distinct case_number 30,757  (read_xlsx 30,757)
+    [PASS] pw_worksites_fy2026q4: per-column non-null counts match (12 cols)  (mismatch: [])
+    [PASS] pw_worksites_fy2026q4: min_req_prevailing_wage castable count+sum match  (mine n=197991 sum=3471242346.099306; read_xlsx n=197991 sum=3471242346.102407)
+    [PASS] pw_worksites_fy2026q4: alt_req_prevailing_wage castable count+sum match  (mine n=3204 sum=330828203.34999996; read_xlsx n=3204 sum=330828203.34999996)
+    [PASS] pw_worksites_fy2026q4: source_row contiguous 2..204913  (min 2 max 204913 distinct 204912)
+  loading LCA_Worksites_FY2026_Q4.xlsx -> lca_worksites_fy2026q4
+    [PASS] lca_worksites_fy2026q4: no interior all-empty rows  (0)
+    [PASS] lca_worksites_fy2026q4: trailing phantom rows dropped (0)  (styled rows with no values after the last data row)
+    [PASS] lca_worksites_fy2026q4: no fractional date serials  (0)
+    [PASS] lca_worksites_fy2026q4: single sheet  (None)
+    [PASS] lca_worksites_fy2026q4: Excel error literals preserved verbatim (1)  (F209382:#NAME?)
+    streamed 832,878 rows from LCA_Worksites_FY2026_Q4.xlsx in 51s
+    [PASS] lca_worksites_fy2026q4: row count 832,878 == read_xlsx  (read_xlsx 832,878)
+    [PASS] lca_worksites_fy2026q4: distinct case_number 553,859  (read_xlsx 553,859)
+    [PASS] lca_worksites_fy2026q4: per-column non-null counts match (22 cols)  (mismatch: [])
+    [PASS] lca_worksites_fy2026q4: worksite_workers castable count+sum match  (mine n=832868 sum=1605319.0; read_xlsx n=832868 sum=1605319.0)
+    [PASS] lca_worksites_fy2026q4: wage_rate_of_pay_from castable count+sum match  (mine n=832878 sum=113644267271.8999; read_xlsx n=832878 sum=113644267271.90303)
+    [PASS] lca_worksites_fy2026q4: prevailing_wage castable count+sum match  (mine n=832878 sum=95993470753.67001; read_xlsx n=832878 sum=95993470753.66809)
+    [PASS] lca_worksites_fy2026q4: source_row contiguous 2..832879  (min 2 max 832879 distinct 832878)
+  loading PW_Disclosure_Data_FY2025_Q4.xlsx -> pw_determinations_fy2025q4
+    [PASS] pw_determinations_fy2025q4: no interior all-empty rows  (0)
+    [PASS] pw_determinations_fy2025q4: trailing phantom rows dropped (735,477)  (styled rows with no values after the last data row)
+    [PASS] pw_determinations_fy2025q4: no fractional date serials  (0)
+    [PASS] pw_determinations_fy2025q4: single sheet  (None)
+    [PASS] pw_determinations_fy2025q4: Excel error literals preserved verbatim (159)  (CQ1659:#NAME?; BP3488:#NAME?; BP4198:#NAME?; CQ7789:#NAME?; L9788:#NAME?; CQ12590:#NAME?; CQ17066:#NAME?; CQ22577:#NAME?)
+    streamed 249,555 rows from PW_Disclosure_Data_FY2025_Q4.xlsx in 131s
+    [PASS] pw_determinations_fy2025q4: row count 249,555 == read_xlsx  (read_xlsx 249,555)
+    [PASS] pw_determinations_fy2025q4: distinct case_number 249,555  (read_xlsx 249,555)
+    [PASS] pw_determinations_fy2025q4: per-column non-null counts match (128 cols)  (mismatch: [])
+    [PASS] pw_determinations_fy2025q4: pwd_wage_rate castable count+sum match  (mine n=241979 sum=23139378632.72969; read_xlsx n=241979 sum=23139378632.72935)
+    [PASS] pw_determinations_fy2025q4: alt_pwd_wage_rate castable count+sum match  (mine n=40116 sum=5333448092.15; read_xlsx n=40116 sum=5333448092.15)
+    [PASS] pw_determinations_fy2025q4: source_row contiguous 2..249556  (min 2 max 249556 distinct 249555)
+  loading PW_Worksites_FY2025_Q4.xlsx -> pw_worksites_fy2025q4
+    [PASS] pw_worksites_fy2025q4: no interior all-empty rows  (0)
+    [PASS] pw_worksites_fy2025q4: trailing phantom rows dropped (0)  (styled rows with no values after the last data row)
+    [PASS] pw_worksites_fy2025q4: no fractional date serials  (0)
+    [PASS] pw_worksites_fy2025q4: single sheet  (None)
+    [PASS] pw_worksites_fy2025q4: Excel error literals preserved verbatim (0)
+    streamed 163,477 rows from PW_Worksites_FY2025_Q4.xlsx in 5s
+    [PASS] pw_worksites_fy2025q4: row count 163,477 == read_xlsx  (read_xlsx 163,477)
+    [PASS] pw_worksites_fy2025q4: distinct case_number 28,838  (read_xlsx 28,838)
+    [PASS] pw_worksites_fy2025q4: per-column non-null counts match (12 cols)  (mismatch: [])
+    [PASS] pw_worksites_fy2025q4: min_req_prevailing_wage castable count+sum match  (mine n=163256 sum=3601806459.5496087; read_xlsx n=163256 sum=3601806459.550135)
+    [PASS] pw_worksites_fy2025q4: alt_req_prevailing_wage castable count+sum match  (mine n=4382 sum=401984899.34000003; read_xlsx n=4382 sum=401984899.34000003)
+    [PASS] pw_worksites_fy2025q4: source_row contiguous 2..163478  (min 2 max 163478 distinct 163477)
+  loading LCA_Worksites_FY2025_Q4.xlsx -> lca_worksites_fy2025q4
+    [PASS] lca_worksites_fy2025q4: no interior all-empty rows  (0)
+    [PASS] lca_worksites_fy2025q4: trailing phantom rows dropped (0)  (styled rows with no values after the last data row)
+    [PASS] lca_worksites_fy2025q4: no fractional date serials  (0)
+    [PASS] lca_worksites_fy2025q4: single sheet  (None)
+    [PASS] lca_worksites_fy2025q4: Excel error literals preserved verbatim (5)  (U155992:#NAME?; D449159:#NAME?; F474854:#NAME?; F643627:#NAME?; F867530:#NAME?)
+    streamed 897,289 rows from LCA_Worksites_FY2025_Q4.xlsx in 54s
+    [PASS] lca_worksites_fy2025q4: row count 897,289 == read_xlsx  (read_xlsx 897,289)
+    [PASS] lca_worksites_fy2025q4: distinct case_number 603,693  (read_xlsx 603,693)
+    [PASS] lca_worksites_fy2025q4: per-column non-null counts match (22 cols)  (mismatch: [])
+    [PASS] lca_worksites_fy2025q4: worksite_workers castable count+sum match  (mine n=897281 sum=1380151.0; read_xlsx n=897281 sum=1380151.0)
+    [PASS] lca_worksites_fy2025q4: wage_rate_of_pay_from castable count+sum match  (mine n=897289 sum=114906804852.03125; read_xlsx n=897289 sum=114906804852.03323)
+    [PASS] lca_worksites_fy2025q4: prevailing_wage castable count+sum match  (mine n=897289 sum=97275826907.93974; read_xlsx n=897289 sum=97275826907.93948)
+    [PASS] lca_worksites_fy2025q4: source_row contiguous 2..897290  (min 2 max 897290 distinct 897289)
+    [PASS] pw_determinations_fy2026q4: received_date all ISO-castable  (0 non-castable)
+    [PASS] pw_determinations_fy2026q4: determination_date all ISO-castable  (0 non-castable)
+    [PASS] pw_determinations_fy2026q4: redetermination_date all ISO-castable  (0 non-castable)
+    [PASS] pw_determinations_fy2026q4: center_director_review_date all ISO-castable  (0 non-castable)
+    [PASS] pw_determinations_fy2026q4: withdrawal_date all ISO-castable  (0 non-castable)
+    [PASS] pw_determinations_fy2026q4: survey_publication_date soft date (0 non-date values kept verbatim)  (typed DATE)
+    [PASS] pw_determinations_fy2026q4: prevail_wage_determ_date all ISO-castable  (0 non-castable)
+    [PASS] pw_determinations_fy2026q4: pwd_wage_expiration_date all ISO-castable  (0 non-castable)
+    [PASS] pw_worksites_fy2026q4: worksite_seq conserves per-case row counts (204,912 rows)  (0 cases off)
+    [PASS] lca_worksites_fy2026q4: worksite_seq conserves per-case row counts (832,878 rows)  (0 cases off)
+    [PASS] pw_determinations_fy2025q4: received_date all ISO-castable  (0 non-castable)
+    [PASS] pw_determinations_fy2025q4: determination_date all ISO-castable  (0 non-castable)
+    [PASS] pw_determinations_fy2025q4: redetermination_date all ISO-castable  (0 non-castable)
+    [PASS] pw_determinations_fy2025q4: center_director_review_date all ISO-castable  (0 non-castable)
+    [PASS] pw_determinations_fy2025q4: withdrawal_date all ISO-castable  (0 non-castable)
+    [PASS] pw_determinations_fy2025q4: survey_publication_date soft date (0 non-date values kept verbatim)  (typed DATE)
+    [PASS] pw_determinations_fy2025q4: prevail_wage_determ_date all ISO-castable  (0 non-castable)
+    [PASS] pw_determinations_fy2025q4: pwd_wage_expiration_date all ISO-castable  (0 non-castable)
+    [PASS] pw_worksites_fy2025q4: worksite_seq conserves per-case row counts (163,477 rows)  (0 cases off)
+    [PASS] lca_worksites_fy2025q4: worksite_seq conserves per-case row counts (897,289 rows)  (0 cases off)
+    [PASS] pw_determinations_fy2026q4: decision dates span the full FY (cumulative file)  (2025-02-26..2026-09-30, outside-FY decided rows 0)
+    [PASS] pw_determinations_fy2025q4: decision dates span the full FY (cumulative file)  (2023-03-20..2025-09-30, outside-FY decided rows 0)
+    [PASS] pw_worksites_fy2026q4: rows link to pw_determinations_fy2026q4 (within-program)  (0/204912 unmatched)
+    [PASS] pw_worksites_fy2025q4: rows link to pw_determinations_fy2025q4 (within-program)  (0/163477 unmatched)
+  editions: 6 columns
+  lca_worksites_fy2025q4: 24 columns
+  lca_worksites_fy2026q4: 24 columns
+  pw_determinations_fy2025q4: 129 columns
+  pw_determinations_fy2026q4: 129 columns
+  pw_worksites_fy2025q4: 14 columns
+  pw_worksites_fy2026q4: 14 columns
+  sources: 8 columns
+  Exported /home/inason/datapond-maintenance/dol-pwd-database/DICTIONARY.md
+
+  dol-pwd build gates: 0 failure(s)
+BUILD OK

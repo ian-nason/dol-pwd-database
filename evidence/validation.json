@@ -1,8 +1,8 @@
 {
-  "built_utc": "2026-12-23T23:11:00.097207+00:00",
+  "built_utc": "2026-12-24T22:46:53.982350+00:00",
   "stats": {
     "pw_determinations_fy2026q4": {
-      "rows": 991774,
+      "rows": 206476,
       "error_cells": 121,
       "error_cell_refs": [
         "BP4395:#NAME?",
@@ -25,22 +25,25 @@
         "CV20544:#NAME?",
         "CV20545:#NAME?",
         "CV20550:#NAME?"
-      ]
+      ],
+      "trailing_empty_rows_dropped": 785298
     },
     "pw_worksites_fy2026q4": {
       "rows": 204912,
       "error_cells": 0,
-      "error_cell_refs": []
+      "error_cell_refs": [],
+      "trailing_empty_rows_dropped": 0
     },
     "lca_worksites_fy2026q4": {
       "rows": 832878,
       "error_cells": 1,
       "error_cell_refs": [
         "F209382:#NAME?"
-      ]
+      ],
+      "trailing_empty_rows_dropped": 0
     },
     "pw_determinations_fy2025q4": {
-      "rows": 985032,
+      "rows": 249555,
       "error_cells": 159,
       "error_cell_refs": [
         "CQ1659:#NAME?",
@@ -63,12 +66,14 @@
         "CQ34843:#NAME?",
         "CQ35039:#NAME?",
         "CQ37329:#NAME?"
-      ]
+      ],
+      "trailing_empty_rows_dropped": 735477
     },
     "pw_worksites_fy2025q4": {
       "rows": 163477,
       "error_cells": 0,
-      "error_cell_refs": []
+      "error_cell_refs": [],
+      "trailing_empty_rows_dropped": 0
     },
     "lca_worksites_fy2025q4": {
       "rows": 897289,
@@ -79,7 +84,8 @@
         "F474854:#NAME?",
         "F643627:#NAME?",
         "F867530:#NAME?"
-      ]
+      ],
+      "trailing_empty_rows_dropped": 0
     }
   },
   "spans": {
@@ -105,6 +111,6 @@
     }
   },
   "gates": {
-    "failures": 2
+    "failures": 0
   }
 }
