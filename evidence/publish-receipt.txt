@@ -1,0 +1,9 @@
+Reader checks: python duckdb 1.5.1 OK; R duckdb 1.5.5 OK
+Publishing dol_pwd.duckdb (0.46 GB) + manifest to Nason/dol-pwd-database ...
+  data commit: 38fb60a5c05d694a37f613f4ffeb7fa6ef4426e5
+  card commit: 12be447ddce92c4e86d54a76046eaf77181ec3a6
+Verified release 12be447ddce92c4e86d54a76046eaf77181ec3a6 of Nason/dol-pwd-database (DICTIONARY.md [git-blob-sha1], README.md [git-blob-sha1], dol_pwd.duckdb [lfs-sha256], release-manifest.json [git-blob-sha1])
+  attach: https://huggingface.co/datasets/Nason/dol-pwd-database/resolve/12be447ddce92c4e86d54a76046eaf77181ec3a6/dol_pwd.duckdb
+  manifest: /home/inason/datapond-maintenance/dol-pwd-database/evidence/release-manifest.json
+verified revision: 12be447ddce92c4e86d54a76046eaf77181ec3a6
+data revision:     38fb60a5c05d694a37f613f4ffeb7fa6ef4426e5

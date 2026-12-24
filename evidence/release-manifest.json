@@ -1,0 +1,217 @@
+{
+  "attach_file": "dol_pwd.duckdb",
+  "build": {
+    "built_at": "2026-12-24T22:46:53.982350+00:00",
+    "command": "python build_database.py (sources: locked dol.gov packet, locks/source-lock.json; raw dir: host scratch run-20261223-fable/atlas/raw)",
+    "environment": "python 3.12.3, duckdb 1.5.1, Linux x86_64",
+    "git_commit": "e125712bfbe1873da6a2a1c91ab3e686abb53474"
+  },
+  "coverage": {
+    "data_date_range": "FY2025-FY2026 (2024-10-01..2026-09-30; two FY-cumulative Q4 editions kept separately)"
+  },
+  "dataset_id": "dol-pwd",
+  "dictionary_file": "DICTIONARY.md",
+  "files": [
+    {
+      "bytes": 498085888,
+      "name": "dol_pwd.duckdb",
+      "role": "database",
+      "sha256": "628d65b1586d0af8cc43e66d87c029b965d2fd0f025b082b8099247da3d1e5f9"
+    },
+    {
+      "bytes": 23882,
+      "name": "DICTIONARY.md",
+      "role": "dictionary",
+      "sha256": "35fd6b50493aaadf536effbd2b2e97d3e6d2837b497da9a7975c1cc7a6b86881"
+    }
+  ],
+  "hf_repo": "Nason/dol-pwd-database",
+  "manifest_version": 2,
+  "publication": {
+    "command": "publish_to_hf.py",
+    "environment": "python 3.12.3, duckdb 1.5.1, Linux x86_64",
+    "git_commit": "e125712bfbe1873da6a2a1c91ab3e686abb53474",
+    "published_at": "2026-12-24T22:49:16Z"
+  },
+  "reader_checks": {
+    "python": {
+      "base_tables": 8,
+      "duckdb": "1.5.1",
+      "first_table": "editions",
+      "first_table_rows": 2
+    },
+    "r": {
+      "base_tables": 8,
+      "duckdb": "1.5.5",
+      "first_table": "editions",
+      "first_table_rows": 2,
+      "rscript": "/home/inason/miniconda3/envs/datapond-r/bin/Rscript"
+    }
+  },
+  "rights": {
+    "license": "other",
+    "license_link": "https://www.dol.gov/agencies/eta/foreign-labor/performance",
+    "license_name": "us-government-public-domain"
+  },
+  "schema": {
+    "table_rows": {
+      "editions": 2,
+      "lca_worksites_fy2025q4": 897289,
+      "lca_worksites_fy2026q4": 832878,
+      "pw_determinations_fy2025q4": 249555,
+      "pw_determinations_fy2026q4": 206476,
+      "pw_worksites_fy2025q4": 163477,
+      "pw_worksites_fy2026q4": 204912,
+      "sources": 13
+    },
+    "tables": 8,
+    "technical_tables_excluded": [
+      "_columns",
+      "_metadata"
+    ],
+    "total_rows": 2554602,
+    "views": [
+      "v_lca_worksites",
+      "v_pw_determinations",
+      "v_pw_worksites"
+    ]
+  },
+  "sources": {
+    "access_note": "All files served HTTP 200 to a plain client on 2026-12-23; sizes matched Content-Length headers exactly before hashing.",
+    "coverage": {
+      "data_date_range": "FY2025-FY2026 (2024-10-01..2026-09-30; two FY-cumulative Q4 editions kept separately)"
+    },
+    "dataset_page": "https://www.dol.gov/agencies/eta/foreign-labor/performance",
+    "edition": "DOL OFLC public disclosure files, FY2026 Q4 + FY2025 Q4 (PW determinations, PW Appendix A worksites, LCA worksites; FY-cumulative Q4 releases)",
+    "lock": {
+      "derived_from": {
+        "note": "downloaded directly from dol.gov by run-20261223-fable lane atlas; HTTP 200 plain client; sizes matched Content-Length exactly"
+      },
+      "file_count": 13,
+      "path": "locks/source-lock.json",
+      "total_bytes": 614704571
+    },
+    "source_files": [
+      {
+        "bytes": 198395350,
+        "etag": "\"c542374fa250ad5e50dff730deda6924:1794494801.88305\"",
+        "file": "PW_Disclosure_Data_FY2026_Q4.xlsx",
+        "last_modified": "Thu, 12 Nov 2026 14:46:41 GMT",
+        "retrieved_utc": "2026-12-23T19:47:00+00:00",
+        "sha256": "c10973ea734155060dbbee7d2ee5a2ea2ff8cfc6a097b5d8f59bb571400c3f9b",
+        "url": "https://www.dol.gov/media/PW_Disclosure_Data_FY2026_Q4.xlsx"
+      },
+      {
+        "bytes": 9163155,
+        "etag": "\"6af5cd18-8bd193\"",
+        "file": "PW_Worksites_FY2026_Q4.xlsx",
+        "last_modified": "Thu, 12 Nov 2026 14:28:40 GMT",
+        "retrieved_utc": "2026-12-23T19:47:00+00:00",
+        "sha256": "9769d045765bb87f9d2bede6d1ccc7e88875536a22d486de6dc62525b946af5f",
+        "url": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/FY26Q4/PW_Worksites_FY2026_Q4.xlsx"
+      },
+      {
+        "bytes": 83502569,
+        "etag": "\"5e3e62ef1d7ade03ff1ab343d8f3af30:1794494768.854023\"",
+        "file": "LCA_Worksites_FY2026_Q4.xlsx",
+        "last_modified": "Thu, 12 Nov 2026 14:46:08 GMT",
+        "retrieved_utc": "2026-12-23T19:47:00+00:00",
+        "sha256": "ffbf3db9b961f4ca290f152d8d04a66ac4d217a7bc74c9e4200316ffc47e5eab",
+        "url": "https://www.dol.gov/media/LCA_Worksites_FY2026_Q4.xlsx"
+      },
+      {
+        "bytes": 222074975,
+        "etag": "\"69442231-d3c985f\"",
+        "file": "PW_Disclosure_Data_FY2025_Q4.xlsx",
+        "last_modified": "Thu, 18 Dec 2025 15:48:01 GMT",
+        "retrieved_utc": "2026-12-23T19:47:00+00:00",
+        "sha256": "af52aceba934bc331aed8fed40c94527d255ac2cdcec803d5cccd4c64fb3ad4c",
+        "url": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/PW_Disclosure_Data_FY2025_Q4.xlsx"
+      },
+      {
+        "bytes": 7488010,
+        "etag": "\"694421f2-72420a\"",
+        "file": "PW_Worksites_FY2025_Q4.xlsx",
+        "last_modified": "Thu, 18 Dec 2025 15:46:58 GMT",
+        "retrieved_utc": "2026-12-23T19:47:00+00:00",
+        "sha256": "84e00350341c4aa15a1f79fcf3c72f6b58fe5be50320f398eaf1abc7b2720ebf",
+        "url": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/PW_Worksites_FY2025_Q4.xlsx"
+      },
+      {
+        "bytes": 92635388,
+        "etag": "\"694421ec-58580fc\"",
+        "file": "LCA_Worksites_FY2025_Q4.xlsx",
+        "last_modified": "Thu, 18 Dec 2025 15:46:52 GMT",
+        "retrieved_utc": "2026-12-23T19:47:00+00:00",
+        "sha256": "87f012902dbadbd14c98be65d498e3ca9ea66490d35b865d171228e538b153d8",
+        "url": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/LCA_Worksites_FY2025_Q4.xlsx"
+      },
+      {
+        "bytes": 240594,
+        "file": "PW_Record_Layout_FY2026_Q4.pdf",
+        "retrieved_utc": "2026-12-23T19:47:00+00:00",
+        "sha256": "dbef81e79c7582a8604cf23a7d0e9cc501a22fb66a34b75d9584153a0320e90e",
+        "url": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/FY26Q4/PW_Record_Layout_FY2026_Q4.pdf"
+      },
+      {
+        "bytes": 176046,
+        "file": "PW_Worksites_Record_Layout_FY2026_Q4.pdf",
+        "retrieved_utc": "2026-12-23T19:47:00+00:00",
+        "sha256": "9c8fa21451ce394036854ad0a37f04089ab180cfa086f5b16f5ce9a439009781",
+        "url": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/FY26Q4/PW_Worksites_Record_Layout_FY2026_Q4.pdf"
+      },
+      {
+        "bytes": 182409,
+        "file": "LCA_Worksites_Record_Layout_FY2026_Q4.pdf",
+        "retrieved_utc": "2026-12-23T19:47:00+00:00",
+        "sha256": "df5a611b3ec6c8c27f241b03024dae4db3cdb4968dd6ca274936c4e67595993e",
+        "url": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/FY26Q4/LCA_Worksites_Record_Layout_FY2026_Q4.pdf"
+      },
+      {
+        "bytes": 188203,
+        "file": "PW_Record_Layout_FY2025_Q4.pdf",
+        "retrieved_utc": "2026-12-23T19:47:00+00:00",
+        "sha256": "9aff8c1e57c5c6cd0e2c70f975f1756ecd2acb2af91ee46ddb06465ed0615735",
+        "url": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/PW_Record_Layout_FY2025_Q4.pdf"
+      },
+      {
+        "bytes": 134090,
+        "file": "PW_Worksites_Record_Layout_FY2025_Q4.pdf",
+        "retrieved_utc": "2026-12-23T19:47:00+00:00",
+        "sha256": "0d02671b916e98447974c4f17983945652c089fb8e770f3b51a873b46ba59792",
+        "url": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/PW_Worksites_Record_Layout_FY2025_Q4.pdf"
+      },
+      {
+        "bytes": 140563,
+        "file": "LCA_Worksites_Record_Layout_FY2025_Q4.pdf",
+        "retrieved_utc": "2026-12-23T19:47:00+00:00",
+        "sha256": "ffad3b30ec43b2202e7d45fb90cca82c762820d1f6ab1a04af4a914136ea7cb3",
+        "url": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/LCA_Worksites_Record_Layout_FY2025_Q4.pdf"
+      },
+      {
+        "bytes": 383219,
+        "file": "performance_index.html",
+        "retrieved_utc": "2026-12-23T19:47:00+00:00",
+        "sha256": "0866f62ec16ef907d6b9243d02210797ee51a3b0618a60c28c7139d4b9663689",
+        "url": "https://www.dol.gov/agencies/eta/foreign-labor/performance"
+      }
+    ]
+  },
+  "verified": {
+    "data_revision": "38fb60a5c05d694a37f613f4ffeb7fa6ef4426e5",
+    "methods": {
+      "DICTIONARY.md": "git-blob-sha1",
+      "README.md": "git-blob-sha1",
+      "dol_pwd.duckdb": "lfs-sha256",
+      "release-manifest.json": "git-blob-sha1"
+    },
+    "revision": "12be447ddce92c4e86d54a76046eaf77181ec3a6",
+    "urls": {
+      "DICTIONARY.md": "https://huggingface.co/datasets/Nason/dol-pwd-database/resolve/12be447ddce92c4e86d54a76046eaf77181ec3a6/DICTIONARY.md",
+      "README.md": "https://huggingface.co/datasets/Nason/dol-pwd-database/resolve/12be447ddce92c4e86d54a76046eaf77181ec3a6/README.md",
+      "dol_pwd.duckdb": "https://huggingface.co/datasets/Nason/dol-pwd-database/resolve/12be447ddce92c4e86d54a76046eaf77181ec3a6/dol_pwd.duckdb",
+      "release-manifest.json": "https://huggingface.co/datasets/Nason/dol-pwd-database/resolve/12be447ddce92c4e86d54a76046eaf77181ec3a6/release-manifest.json"
+    },
+    "verified_at": "2026-12-24T22:52:13Z"
+  }
+}
