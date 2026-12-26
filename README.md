@@ -44,6 +44,21 @@ comparison on occupation, area, dates, program, units and wage level —
 never by inferring a case match from similar wages. Employer-identity
 matching is out of scope for this release.
 
+A raw tracking-number match is a candidate, not a link: validate timing
+(determination issued on or before the LCA filing; filing inside the PWD
+validity window), uniqueness (one determination per reference), program
+and worksite-state consistency first. On this revision (FY2026 Q4 LCA
+worksites, validated 2026-12-26 against the pinned dol-visas release): 865
+candidate rows → 752 validated (379 references, 465 LCA cases); 103 rows
+cite a PERM-program determination from an LCA, 10 fail the validity
+window. See the sponsorship-atlas package for the validation recipe.
+
+See [PRIVACY-COLUMNS.md](PRIVACY-COLUMNS.md) for the explicit
+necessity/redistribution-scope assessment of the employer contact and
+tax-identifier columns (they are DOL-published, unnecessary for the
+supported analyses, excluded from all examples/linkage outputs/logs, and
+recommended for removal in the next revision — an orchestrator decision).
+
 ## Build and publish
 
 ```bash
