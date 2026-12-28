@@ -1,10 +1,12 @@
 {
   "attach_file": "dol_pwd.duckdb",
   "build": {
-    "built_at": "2026-12-24T22:46:53.982350+00:00",
-    "command": "python build_database.py (sources: locked dol.gov packet, locks/source-lock.json; raw dir: host scratch run-20261223-fable/atlas/raw)",
+    "built_at": "2026-12-28T18:11:28.581376+00:00",
+    "command": "python build_database.py --raw-dir raw --db dol_pwd.duckdb --out .",
     "environment": "python 3.12.3, duckdb 1.5.1, Linux x86_64",
-    "git_commit": "e125712bfbe1873da6a2a1c91ab3e686abb53474"
+    "git_commit": "fb398b63762d3ed1c088161bbf0c1e86e5421176",
+    "git_remote": "git@github.com:ian-nason/dol-pwd-database.git",
+    "tree_state": "clean"
   },
   "coverage": {
     "data_date_range": "FY2025-FY2026 (2024-10-01..2026-09-30; two FY-cumulative Q4 editions kept separately)"
@@ -13,25 +15,25 @@
   "dictionary_file": "DICTIONARY.md",
   "files": [
     {
-      "bytes": 498085888,
+      "bytes": 432812032,
       "name": "dol_pwd.duckdb",
       "role": "database",
-      "sha256": "628d65b1586d0af8cc43e66d87c029b965d2fd0f025b082b8099247da3d1e5f9"
+      "sha256": "d89ffac1c1601406fd166bb4de28c31b4ab561d96d1c322f191e79a27bbcc29e"
     },
     {
-      "bytes": 23882,
+      "bytes": 20574,
       "name": "DICTIONARY.md",
       "role": "dictionary",
-      "sha256": "35fd6b50493aaadf536effbd2b2e97d3e6d2837b497da9a7975c1cc7a6b86881"
+      "sha256": "46f1b6f9c9973e1bd7673cf0c4e5f3a001fad353a7ba2c1d5b4ea602fa5cf8bf"
     }
   ],
   "hf_repo": "Nason/dol-pwd-database",
   "manifest_version": 2,
   "publication": {
-    "command": "publish_to_hf.py",
+    "command": "publish_to_hf.py --db /home/inason/datapond-scratch/run-20261228c-fable/release/dol_pwd.duckdb --out /home/inason/datapond-scratch/run-20261228c-fable/release",
     "environment": "python 3.12.3, duckdb 1.5.1, Linux x86_64",
-    "git_commit": "e125712bfbe1873da6a2a1c91ab3e686abb53474",
-    "published_at": "2026-12-24T22:49:16Z"
+    "git_commit": "fb398b63762d3ed1c088161bbf0c1e86e5421176",
+    "published_at": "2026-12-28T18:12:15Z"
   },
   "reader_checks": {
     "python": {
@@ -77,7 +79,7 @@
     ]
   },
   "sources": {
-    "access_note": "All files served HTTP 200 to a plain client on 2026-12-23; sizes matched Content-Length headers exactly before hashing.",
+    "access_note": "All files served HTTP 200 to a plain client on 2026-12-23; sizes matched Content-Length headers exactly before hashing. The six workbooks fetched again on 2026-12-28 had the same sizes and SHA-256 values.",
     "coverage": {
       "data_date_range": "FY2025-FY2026 (2024-10-01..2026-09-30; two FY-cumulative Q4 editions kept separately)"
     },
@@ -198,20 +200,20 @@
     ]
   },
   "verified": {
-    "data_revision": "38fb60a5c05d694a37f613f4ffeb7fa6ef4426e5",
+    "data_revision": "ea95f4ce7a8ef43f829d39ae2eced470a52d3746",
     "methods": {
       "DICTIONARY.md": "git-blob-sha1",
       "README.md": "git-blob-sha1",
       "dol_pwd.duckdb": "lfs-sha256",
       "release-manifest.json": "git-blob-sha1"
     },
-    "revision": "12be447ddce92c4e86d54a76046eaf77181ec3a6",
+    "revision": "1220fbb19468a506792e8e7546b0b5bec4e2703d",
     "urls": {
-      "DICTIONARY.md": "https://huggingface.co/datasets/Nason/dol-pwd-database/resolve/12be447ddce92c4e86d54a76046eaf77181ec3a6/DICTIONARY.md",
-      "README.md": "https://huggingface.co/datasets/Nason/dol-pwd-database/resolve/12be447ddce92c4e86d54a76046eaf77181ec3a6/README.md",
-      "dol_pwd.duckdb": "https://huggingface.co/datasets/Nason/dol-pwd-database/resolve/12be447ddce92c4e86d54a76046eaf77181ec3a6/dol_pwd.duckdb",
-      "release-manifest.json": "https://huggingface.co/datasets/Nason/dol-pwd-database/resolve/12be447ddce92c4e86d54a76046eaf77181ec3a6/release-manifest.json"
+      "DICTIONARY.md": "https://huggingface.co/datasets/Nason/dol-pwd-database/resolve/1220fbb19468a506792e8e7546b0b5bec4e2703d/DICTIONARY.md",
+      "README.md": "https://huggingface.co/datasets/Nason/dol-pwd-database/resolve/1220fbb19468a506792e8e7546b0b5bec4e2703d/README.md",
+      "dol_pwd.duckdb": "https://huggingface.co/datasets/Nason/dol-pwd-database/resolve/1220fbb19468a506792e8e7546b0b5bec4e2703d/dol_pwd.duckdb",
+      "release-manifest.json": "https://huggingface.co/datasets/Nason/dol-pwd-database/resolve/1220fbb19468a506792e8e7546b0b5bec4e2703d/release-manifest.json"
     },
-    "verified_at": "2026-12-24T22:52:13Z"
+    "verified_at": "2026-12-28T18:15:27Z"
   }
 }

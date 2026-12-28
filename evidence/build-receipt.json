@@ -1,6 +1,6 @@
 {
-  "git_commit": "e125712bfbe1873da6a2a1c91ab3e686abb53474",
-  "command": "python build_database.py (sources: locked dol.gov packet, locks/source-lock.json; raw dir: host scratch run-20261223-fable/atlas/raw)",
+  "git_commit": "fb398b63762d3ed1c088161bbf0c1e86e5421176",
+  "command": "python build_database.py --raw-dir raw --db dol_pwd.duckdb --out .",
   "environment": "python 3.12.3, duckdb 1.5.1, Linux x86_64",
-  "built_at": "2026-12-24T22:46:53.982350+00:00"
+  "built_at": "2026-12-28T18:11:28.581376+00:00"
 }

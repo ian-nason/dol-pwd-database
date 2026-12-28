@@ -2,6 +2,7 @@
 
 Source: [U.S. DOL OFLC public disclosure files](https://www.dol.gov/agencies/eta/foreign-labor/performance)
 Editions FY2026_Q4 and FY2025_Q4 are separate FY-cumulative releases; never union them as if disjoint.
+The determination tables carry 97 of the 128 workbook columns. The employer contact person, employer phone, agent or attorney contact details and federal tax numbers are not included.
 
 ## editions
 
@@ -86,7 +87,7 @@ Rows: 832,878
 
 ## pw_determinations_fy2025q4
 
-Prevailing wage determinations (Form ETA-9141), FY2025 Q4 cumulative disclosure file (prior comparison vintage). Same grain and rules as FY2026.
+Prevailing wage determinations (Form ETA-9141), FY2025 Q4 cumulative disclosure file (prior comparison vintage). Same grain, columns and rules as FY2026.
 
 Rows: 249,555
 
@@ -101,20 +102,6 @@ Rows: 249,555
 | center_director_review_date | DATE | 100.0% | 2024-10-30 |  |
 | withdrawal_date | DATE | 97.0% | 2024-10-01 |  |
 | visa_class | VARCHAR | 0.0% | CW-1 |  |
-| employer_poc_last_name | VARCHAR | 0.0% |   Huo |  |
-| employer_poc_first_name | VARCHAR | 0.0% |  Arun |  |
-| employer_poc_middle_name | VARCHAR | 79.8% |   |  |
-| employer_poc_job_title | VARCHAR | 0.0% | 	HR Manager |  |
-| employer_poc_address1 | VARCHAR | 0.0% | 	16767 N Perimeter Dr. |  |
-| employer_poc_address2 | VARCHAR | 60.1% |   |  |
-| employer_poc_city | VARCHAR | 0.0% |  Ada |  |
-| employer_poc_state | VARCHAR | 0.2% | AK |  |
-| employer_poc_postal_code | VARCHAR | 0.0% | 00234 |  |
-| employer_poc_country | VARCHAR | 0.0% | AFGHANISTAN |  |
-| employer_poc_province | VARCHAR | 94.8% |   |  |
-| employer_poc_phone | VARCHAR | 0.0% |  +1 (808) 691-8518 |  |
-| employer_poc_phone_ext | VARCHAR | 96.7% |   |  |
-| employer_poc_email | VARCHAR | 0.0% |  GodshallR@ugicorp.com |  |
 | employer_legal_business_name | VARCHAR | 0.0% |   PwC Product Sales LLC   |  |
 | trade_name_dba | VARCHAR | 74.6% |   |  |
 | employer_address_1 | VARCHAR | 0.0% | 	1105 CLARK STATION ROAD |  |
@@ -124,26 +111,9 @@ Rows: 249,555
 | employer_postal_code | VARCHAR | 0.0% |  32246  |  |
 | employer_country | VARCHAR | 0.0% | AFGHANISTAN |  |
 | employer_province | VARCHAR | 90.0% |   |  |
-| employer_phone | VARCHAR | 0.0% | 10005550000 |  |
-| employer_extension | VARCHAR | 95.7% |   |  |
-| employer_fein | VARCHAR | 0.0% | 01-0024610 |  |
 | naics_code | VARCHAR | 0.0% | -311121 |  |
 | type_of_representation | VARCHAR | 0.0% | Agent |  |
-| agent_attorney_last_name | VARCHAR | 8.5% |  ALLEN |  |
-| agent_attorney_first_name | VARCHAR | 8.5% |  A John |  |
-| agent_attorney_middle_name | VARCHAR | 52.1% |   |  |
-| agent_attorney_address_1 | VARCHAR | 8.5% |  1524 Delancey Street, Floor 4 |  |
-| agent_attorney_address_2 | VARCHAR | 30.0% |  # 1029 |  |
-| agent_attorney_city | VARCHAR | 8.5% |  Fort Lauderdale |  |
-| agent_attorney_state | VARCHAR | 12.1% | ALABAMA |  |
-| agent_attorney_postal_code | VARCHAR | 8.5% |  M5X1A9 |  |
-| agent_attorney_country | VARCHAR | 8.5% | AFGHANISTAN |  |
-| agent_attorney_province | VARCHAR | 90.1% | 1010 |  |
-| agent_attorney_phone | VARCHAR | 8.5% | (213) 375-1226 |  |
-| agent_attorney_phone_ext | VARCHAR | 95.7% |   |  |
-| agent_attorney_email_address | VARCHAR | 8.5% |  DBerger@gands-us.com |  |
 | lawfirm_name_business_name | VARCHAR | 8.5% |   Somireddy Law Group PLLC |  |
-| lawfirm_business_fein | VARCHAR | 8.5% | 01-0000000 |  |
 | covered_by_acwia | VARCHAR | 0.0% | N |  |
 | acwia_inst_higher_education | VARCHAR | 0.0% | N |  |
 | acwia_affiliated_non_profit | VARCHAR | 0.0% | N |  |
@@ -231,7 +201,7 @@ As an initial note, international travel may be require... |  |
 
 ## pw_determinations_fy2026q4
 
-Prevailing wage determinations (Form ETA-9141), FY2026 Q4 cumulative disclosure file, native case+release grain: one row per case released in FY2026 (initial determination or post-determination decision dated 2025-10-01..2026-09-30). All employer-entered fields verbatim; dates typed.
+Prevailing wage determinations (Form ETA-9141), FY2026 Q4 cumulative disclosure file, native case+release grain: one row per case released in FY2026 (initial determination or post-determination decision dated 2025-10-01..2026-09-30). Carries 97 of the 128 workbook columns, verbatim, with dates typed. The employer contact person, employer phone, agent or attorney contact details and federal tax numbers are not included.
 
 Rows: 206,476
 
@@ -246,20 +216,6 @@ Rows: 206,476
 | center_director_review_date | DATE | 99.9% | 2025-11-04 |  |
 | withdrawal_date | DATE | 96.6% | 2025-10-01 |  |
 | visa_class | VARCHAR | 0.0% | CW-1 |  |
-| employer_poc_last_name | VARCHAR | 0.0% |   PIEPHO |  |
-| employer_poc_first_name | VARCHAR | 0.0% |   Travis |  |
-| employer_poc_middle_name | VARCHAR | 79.2% |   |  |
-| employer_poc_job_title | VARCHAR | 0.0% | 	HR Manager |  |
-| employer_poc_address1 | VARCHAR | 0.0% | 	205 WATER STREET |  |
-| employer_poc_address2 | VARCHAR | 60.3% |   |  |
-| employer_poc_city | VARCHAR | 0.0% | 	Novi |  |
-| employer_poc_state | VARCHAR | 0.2% | AK |  |
-| employer_poc_postal_code | VARCHAR | 0.0% | 0000 |  |
-| employer_poc_country | VARCHAR | 0.0% | AFGHANISTAN |  |
-| employer_poc_province | VARCHAR | 94.7% |   |  |
-| employer_poc_phone | VARCHAR | 0.0% | (208) 946-3905 |  |
-| employer_poc_phone_ext | VARCHAR | 96.7% |   |  |
-| employer_poc_email | VARCHAR | 0.0% |  Abhishek.Byrapogula@genpact.com  |  |
 | employer_legal_business_name | VARCHAR | 0.0% | 	El Charro Texano, LLC |  |
 | trade_name_dba | VARCHAR | 77.1% |   |  |
 | employer_address_1 | VARCHAR | 0.0% | 	274 LAKE WALES DR |  |
@@ -269,26 +225,9 @@ Rows: 206,476
 | employer_postal_code | VARCHAR | 0.0% |  |  |
 | employer_country | VARCHAR | 0.0% | AFGHANISTAN |  |
 | employer_province | VARCHAR | 92.9% | 0 |  |
-| employer_phone | VARCHAR | 0.0% | (208) 946-3905 |  |
-| employer_extension | VARCHAR | 96.4% |   |  |
-| employer_fein | VARCHAR | 0.0% | 01-0026590 |  |
 | naics_code | VARCHAR | 0.0% | -3133 |  |
 | type_of_representation | VARCHAR | 0.0% | Agent |  |
-| agent_attorney_last_name | VARCHAR | 8.4% |   SYED |  |
-| agent_attorney_first_name | VARCHAR | 8.4% |   Midhat |  |
-| agent_attorney_middle_name | VARCHAR | 50.7% |  E |  |
-| agent_attorney_address_1 | VARCHAR | 8.4% |   5625 Cypress Creek Parkway, Suite # 200 |  |
-| agent_attorney_address_2 | VARCHAR | 30.9% |  # 1029 |  |
-| agent_attorney_city | VARCHAR | 8.4% |   Houston |  |
-| agent_attorney_state | VARCHAR | 11.6% | ALABAMA |  |
-| agent_attorney_postal_code | VARCHAR | 8.4% | 00669 |  |
-| agent_attorney_country | VARCHAR | 8.4% | ARGENTINA |  |
-| agent_attorney_province | VARCHAR | 91.0% | Alberta |  |
-| agent_attorney_phone | VARCHAR | 8.4% |  (312) 800-2889  |  |
-| agent_attorney_phone_ext | VARCHAR | 95.6% |   |  |
-| agent_attorney_email_address | VARCHAR | 8.4% |  PWDJDP@BAL.com  |  |
 | lawfirm_name_business_name | VARCHAR | 8.4% |    Law Offices of Midhat Syed |  |
-| lawfirm_business_fein | VARCHAR | 8.4% | 01-0000000 |  |
 | covered_by_acwia | VARCHAR | 0.0% | N |  |
 | acwia_inst_higher_education | VARCHAR | 0.0% | N |  |
 | acwia_affiliated_non_profit | VARCHAR | 0.0% | N |  |

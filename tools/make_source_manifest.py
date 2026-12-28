@@ -15,7 +15,8 @@ def main() -> int:
                    "PW Appendix A worksites, LCA worksites; FY-cumulative Q4 releases)",
         "dataset_page": "https://www.dol.gov/agencies/eta/foreign-labor/performance",
         "access_note": "All files served HTTP 200 to a plain client on 2026-12-23; sizes matched "
-                       "Content-Length headers exactly before hashing.",
+                       "Content-Length headers exactly before hashing. The six workbooks fetched again on "
+                       "2026-12-28 had the same sizes and SHA-256 values.",
         "lock": {
             "path": "locks/source-lock.json",
             "derived_from": lock["derived_from"],

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Publish data/dol_pwd.duckdb to Nason/dol-pwd-database (registry id: dol-pwd).
+"""Publish dol_pwd.duckdb to Nason/dol-pwd-database (registry id: dol-pwd).
 
 Uses datapond-build ``publish_release``: fail-closed physical inventory,
 both-reader (Python + R) checks on the exact file before upload, data +
@@ -10,6 +10,7 @@ datapond-build's repo-style-id rejection).
 """
 from __future__ import annotations
 
+import argparse
 import json
 import sys
 from pathlib import Path
@@ -20,18 +21,24 @@ import datapond_build.publish as pub  # noqa: E402
 
 def main() -> int:
     here = Path(__file__).resolve().parent
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--db", default=str(here / "data" / "dol_pwd.duckdb"))
+    ap.add_argument("--out", default=str(here), help="the --out directory of the build")
+    args = ap.parse_args()
+    out = Path(args.out)
     spec = pub.load_card_spec(here / "card.yaml")
     source_manifest = json.loads((here / "evidence" / "source-manifest.json").read_text())
-    build_receipt = json.loads((here / "evidence" / "build-receipt.json").read_text())
+    build_receipt = json.loads((out / "evidence" / "build-receipt.json").read_text())
     result = pub.publish_release(
-        here / "data" / "dol_pwd.duckdb", spec,
-        dictionary_path=here / "DICTIONARY.md",
+        args.db, spec,
+        dictionary_path=out / "DICTIONARY.md",
         dataset_id="dol-pwd",
         sources=source_manifest,
         coverage=source_manifest["coverage"],
         build=build_receipt,
         changelog_path=here / "CHANGELOG.md",
-        manifest_out=here / "evidence" / "release-manifest.json",
+        builder_dir=here,
+        manifest_out=out / "evidence" / "release-manifest.json",
     )
     print(f"verified revision: {result.revision}")
     print(f"data revision:     {result.data_revision}")
