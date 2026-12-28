@@ -1,9 +1,10 @@
 {
-  "built_utc": "2026-12-24T22:46:53.982350+00:00",
+  "built_utc": "2026-12-28T18:11:28.581376+00:00",
   "stats": {
     "pw_determinations_fy2026q4": {
       "rows": 206476,
-      "error_cells": 121,
+      "columns_excluded": 31,
+      "error_cells": 115,
       "error_cell_refs": [
         "BP4395:#NAME?",
         "CQ5331:#NAME?",
@@ -30,12 +31,14 @@
     },
     "pw_worksites_fy2026q4": {
       "rows": 204912,
+      "columns_excluded": 0,
       "error_cells": 0,
       "error_cell_refs": [],
       "trailing_empty_rows_dropped": 0
     },
     "lca_worksites_fy2026q4": {
       "rows": 832878,
+      "columns_excluded": 0,
       "error_cells": 1,
       "error_cell_refs": [
         "F209382:#NAME?"
@@ -44,13 +47,13 @@
     },
     "pw_determinations_fy2025q4": {
       "rows": 249555,
-      "error_cells": 159,
+      "columns_excluded": 31,
+      "error_cells": 155,
       "error_cell_refs": [
         "CQ1659:#NAME?",
         "BP3488:#NAME?",
         "BP4198:#NAME?",
         "CQ7789:#NAME?",
-        "L9788:#NAME?",
         "CQ12590:#NAME?",
         "CQ17066:#NAME?",
         "CQ22577:#NAME?",
@@ -65,18 +68,21 @@
         "CQ32594:#NAME?",
         "CQ34843:#NAME?",
         "CQ35039:#NAME?",
-        "CQ37329:#NAME?"
+        "CQ37329:#NAME?",
+        "CQ38476:#NAME?"
       ],
       "trailing_empty_rows_dropped": 735477
     },
     "pw_worksites_fy2025q4": {
       "rows": 163477,
+      "columns_excluded": 0,
       "error_cells": 0,
       "error_cell_refs": [],
       "trailing_empty_rows_dropped": 0
     },
     "lca_worksites_fy2025q4": {
       "rows": 897289,
+      "columns_excluded": 0,
       "error_cells": 5,
       "error_cell_refs": [
         "U155992:#NAME?",
