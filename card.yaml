@@ -30,6 +30,11 @@ intro: |
   attorney contact details, and federal tax numbers (FEINs). The `sources`
   table gives the address and SHA-256 of each original workbook.
 
+  The remaining text is as filed and is not anonymized. Some employers are
+  individuals filing under their own name, and in roughly 150 determination
+  rows the filer typed an email address or phone number into another field,
+  such as a business name or job requirement.
+
   Fields are preserved verbatim from the workbooks (including blanks,
   Excel error literals such as `#NAME?`, and zero-padded ZIP codes exactly
   as published); populated fields are never cast to NULL. OFLC decision

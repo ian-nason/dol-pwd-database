@@ -17,8 +17,13 @@ No key, hash or count derived from these columns is included either.
 
 Employer legal and trade names, employer business addresses, law firm names,
 `type_of_representation`, and all case, job, occupation, worksite and wage columns.
-The tables are not anonymous: names of businesses, and of any individual who files
-under their own name, are part of the public record they come from.
+The tables are not anonymous. All remaining text is carried exactly as filed:
+
+* about 1,500 of the 456,031 determination rows come from an individual employer
+  whose business name is also the contact person's name;
+* 107 rows contain an email address and about 40 a phone number that the filer typed
+  into another field, such as a business name or job requirement. In 31 rows the
+  address, and in 11 rows the tax number, is the one given in a removed column.
 
 ## Getting the original columns
 
