@@ -12,7 +12,7 @@ and the prior comparison vintage `FY2025_Q4`.
 
 | table | grain |
 |---|---|
-| `pw_determinations_fy2026q4` / `_fy2025q4` | one row per PW case released in the edition's reporting period (128 source columns verbatim + `source_row`) |
+| `pw_determinations_fy2026q4` / `_fy2025q4` | one row per PW case released in the edition's reporting period (97 of the 128 workbook columns, verbatim, + `source_row`) |
 | `pw_worksites_fy2026q4` / `_fy2025q4` | one row per additional worksite (Appendix A); `worksite_seq` = within-case sequence in workbook order |
 | `lca_worksites_fy2026q4` / `_fy2025q4` | one row per disclosed LCA worksite (≤10 per case) with per-site workers and wages; `worksite_seq` as above |
 | `editions`, `sources` | reporting periods + in-build cumulative proof; exact source identities (URL, sha256, bytes) |
@@ -53,17 +53,20 @@ candidate rows → 752 validated (379 references, 465 LCA cases); 103 rows
 cite a PERM-program determination from an LCA, 10 fail the validity
 window. See the sponsorship-atlas package for the validation recipe.
 
-See [PRIVACY-COLUMNS.md](PRIVACY-COLUMNS.md) for the explicit
-necessity/redistribution-scope assessment of the employer contact and
-tax-identifier columns (they are DOL-published, unnecessary for the
-supported analyses, excluded from all examples/linkage outputs/logs, and
-recommended for removal in the next revision — an orchestrator decision).
+## Columns not included
+
+The determination tables leave out 31 workbook columns: the employer contact
+person, the employer phone, the agent or attorney's contact details, and both
+federal tax numbers. [PRIVACY-COLUMNS.md](PRIVACY-COLUMNS.md) lists them. The
+build drops them while reading, and stops if one is missing from a workbook
+or an unlisted contact column appears.
 
 ## Build and publish
 
 ```bash
+# download the workbooks listed in locks/source-lock.json into raw/ first
+python tools/make_source_manifest.py
 python build_database.py            # writes data/dol_pwd.duckdb + DICTIONARY.md + evidence/
 python -m pytest tests/ -q
-python tools/make_source_manifest.py
-python publish_to_hf.py             # datapond-build exact-identity release flow
+python publish_to_hf.py             # verified release to Hugging Face
 ```

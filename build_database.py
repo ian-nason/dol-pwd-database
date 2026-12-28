@@ -18,13 +18,16 @@ Loading rules:
   stored text verbatim, date-styled serials -> DATE, all-zero format codes
   (ZIP codes) zero-padded exactly as displayed, numerics as shortest
   round-trip text; populated fields are never cast to NULL;
+* the 31 contact and tax-identifier columns in EXCLUDED_PW_COLS are dropped
+  while the workbook is read, so their values never reach the database, the
+  logs or the evidence files;
 * an independent second parser (DuckDB ``read_xlsx(all_varchar=true)``)
   reconciles row counts, per-column non-null counts, distinct case counts
   and wage-column sums - fail closed on any difference;
 * worksite tables carry ``source_row`` (the workbook row number) and
   ``worksite_seq`` (within-case sequence in file order).
 
-Usage: python build_database.py [--raw-dir DIR] [--db PATH]
+Usage: python build_database.py [--raw-dir DIR] [--db PATH] [--out DIR]
 """
 from __future__ import annotations
 
@@ -32,6 +35,7 @@ import argparse
 import datetime
 import hashlib
 import json
+import re
 import sys
 import time
 from pathlib import Path
@@ -42,11 +46,11 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE / "tools"))
 sys.path.insert(0, "/home/inason/datapond-maintenance/datapond-build/src")
 
-from xlsx_stream import iter_rows  # noqa: E402
+from xlsx_stream import _col_index, iter_rows  # noqa: E402
 from datapond_build import connect, ensure_metadata, build_columns_table, export_dictionary  # noqa: E402
 from datapond_build.checks import Checker  # noqa: E402
 
-DEFAULT_RAW = "/mnt/c/Users/ignna/datapond-host-scratch/run-20261223-fable/atlas/raw"
+DEFAULT_RAW = str(HERE / "raw")
 
 # edition label -> (file kind -> workbook)
 EDITIONS = {
@@ -85,6 +89,22 @@ PW_DATE_COLS = [
 ]
 SOFT_DATE_COLS = {"survey_publication_date"}
 
+# Columns of the PW determination workbooks that are not carried: the employer
+# contact person, the employer phone, the agent or attorney's personal contact
+# details, and both federal tax numbers. The build stops if one is missing from
+# a workbook, so a renamed column cannot slip through.
+EXCLUDED_PW_COLS = tuple(
+    [f"employer_poc_{c}" for c in (
+        "last_name", "first_name", "middle_name", "job_title", "address1", "address2",
+        "city", "state", "postal_code", "country", "province", "phone", "phone_ext", "email")]
+    + ["employer_phone", "employer_extension", "employer_fein"]
+    + [f"agent_attorney_{c}" for c in (
+        "last_name", "first_name", "middle_name", "address_1", "address_2", "city", "state",
+        "postal_code", "country", "province", "phone", "phone_ext", "email_address")]
+    + ["lawfirm_business_fein"])
+EXCLUDED = {"pw": EXCLUDED_PW_COLS, "pw_ws": (), "lca_ws": ()}
+RETAINED_PW_COLS = 97  # of 128 workbook columns
+
 WAGE_SUM_COLS = {
     "pw": ["pwd_wage_rate", "alt_pwd_wage_rate"],
     "pw_ws": ["min_req_prevailing_wage", "alt_req_prevailing_wage"],
@@ -117,21 +137,35 @@ def verify_lock(raw_dir: Path, ck: Checker) -> dict:
     return lock
 
 
-def load_workbook(con, path: Path, table: str, ck: Checker) -> dict:
+def split_columns(header: list[str], excluded) -> tuple[list[str], list[int]]:
+    """(retained names, their positions) of a workbook header; fails closed."""
+    cols = [h.strip().lower() for h in header]
+    if len(cols) != len(set(cols)):
+        raise ValueError("duplicate headers")
+    missing = [c for c in excluded if c not in cols]
+    if missing:
+        raise ValueError(f"columns to exclude are not in the workbook: {missing}")
+    keep = [i for i, c in enumerate(cols) if c not in set(excluded)]
+    left = [cols[i] for i in keep if re.search(r"_poc_|agent_attorney|fein|phone|email", cols[i])]
+    if excluded and left:
+        raise ValueError(f"unreviewed contact or tax columns: {left}")
+    return [cols[i] for i in keep], keep
+
+
+def load_workbook(con, path: Path, table: str, ck: Checker, excluded=()) -> dict:
     """Stream the workbook into ``table`` (all VARCHAR + source_row BIGINT)."""
     counters: dict = {}
     t0 = time.time()
     rows_iter = iter_rows(str(path), counters)
     _, header = next(rows_iter)
-    cols = [h.lower() for h in header]
-    assert len(cols) == len(set(cols)), f"duplicate headers in {path.name}"
+    cols, keep = split_columns(header, excluded)
     decl = ", ".join(f'"{c}" VARCHAR' for c in cols)
     con.execute(f'CREATE TABLE "{table}" (source_row BIGINT, {decl})')
     buf = []
     pending_empty = []  # all-NULL rows held back; kept only if data follows
     n = 0
     interior_empty = 0
-    width = len(cols)
+    width = len(header)
     for ridx, vals in rows_iter:
         if len(vals) < width:
             vals = vals + [None] * (width - len(vals))
@@ -148,10 +182,10 @@ def load_workbook(con, path: Path, table: str, ck: Checker) -> dict:
             continue
         if pending_empty:
             interior_empty += len(pending_empty)
-            buf.extend([[r] + [None] * width for r in pending_empty])
+            buf.extend([[r] + [None] * len(keep) for r in pending_empty])
             n += len(pending_empty)
             pending_empty = []
-        buf.append([ridx] + vals)
+        buf.append([ridx] + [vals[i] for i in keep])
         n += 1
         if len(buf) >= CHUNK:
             _flush(con, table, cols, buf)
@@ -169,13 +203,16 @@ def load_workbook(con, path: Path, table: str, ck: Checker) -> dict:
              str(counters.get("fractional_serials", 0)))
     ck.check(f"{table}: single sheet", "sheet_names" not in counters,
              str(counters.get("sheet_names")))
-    errs = counters.get("error_cells", 0)
+    refs = counters.get("error_cell_refs", [])
+    kept_refs = [r for r in refs if _col_index(r) in set(keep)]
+    errs = len(kept_refs)
     ck.check(f"{table}: Excel error literals preserved verbatim ({errs})", True,
-             "; ".join(counters.get("error_cell_refs", [])[:8]))
+             "; ".join(kept_refs[:8]))
     print(f"    streamed {n:,} rows from {path.name} in {time.time()-t0:.0f}s")
     return {"rows": n, "cols": cols,
-            "error_cells": counters.get("error_cells", 0),
-            "error_cell_refs": counters.get("error_cell_refs", [])[:20],
+            "columns_excluded": len(header) - len(keep),
+            "error_cells": errs,
+            "error_cell_refs": kept_refs[:20],
             "trailing_empty_rows_dropped": counters.get("trailing_empty_rows", 0)}
 
 
@@ -263,7 +300,9 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--raw-dir", default=DEFAULT_RAW)
     ap.add_argument("--db", default=str(HERE / "data" / "dol_pwd.duckdb"))
+    ap.add_argument("--out", default=str(HERE), help="where DICTIONARY.md and evidence/ are written")
     args = ap.parse_args()
+    out_dir = Path(args.out)
     raw_dir = Path(args.raw_dir)
     db_path = Path(args.db)
     db_path.parent.mkdir(parents=True, exist_ok=True)
@@ -281,7 +320,10 @@ def main() -> int:
             name = kinds[kind]
             table = TABLE_OF[(kind, ed)]
             print(f"  loading {name} -> {table}")
-            stats[table] = load_workbook(con, raw_dir / name, table, ck)
+            stats[table] = load_workbook(con, raw_dir / name, table, ck, EXCLUDED[kind])
+            if kind == "pw":
+                ck.check(f"{table}: {RETAINED_PW_COLS} workbook columns carried",
+                         len(stats[table]["cols"]) == RETAINED_PW_COLS, str(len(stats[table]["cols"])))
             reconcile(con, raw_dir / name, table, kind, ck)
 
     for ed in EDITIONS:
@@ -363,8 +405,8 @@ def main() -> int:
         con.execute(f'CREATE VIEW "v_{stem}" AS ' + " UNION ALL ".join(parts))
 
     descriptions = {
-        "pw_determinations_fy2026q4": "Prevailing wage determinations (Form ETA-9141), FY2026 Q4 cumulative disclosure file, native case+release grain: one row per case released in FY2026 (initial determination or post-determination decision dated 2025-10-01..2026-09-30). All employer-entered fields verbatim; dates typed.",
-        "pw_determinations_fy2025q4": "Prevailing wage determinations (Form ETA-9141), FY2025 Q4 cumulative disclosure file (prior comparison vintage). Same grain and rules as FY2026.",
+        "pw_determinations_fy2026q4": "Prevailing wage determinations (Form ETA-9141), FY2026 Q4 cumulative disclosure file, native case+release grain: one row per case released in FY2026 (initial determination or post-determination decision dated 2025-10-01..2026-09-30). Carries 97 of the 128 workbook columns, verbatim, with dates typed. The employer contact person, employer phone, agent or attorney contact details and federal tax numbers are not included.",
+        "pw_determinations_fy2025q4": "Prevailing wage determinations (Form ETA-9141), FY2025 Q4 cumulative disclosure file (prior comparison vintage). Same grain, columns and rules as FY2026.",
         "pw_worksites_fy2026q4": "PW Appendix A additional worksites, FY2026 Q4: multiple worksite rows per case; worksite_seq is the within-case sequence in workbook order; source_row is the workbook row.",
         "pw_worksites_fy2025q4": "PW Appendix A additional worksites, FY2025 Q4 (prior comparison vintage).",
         "lca_worksites_fy2026q4": "LCA (Form ETA-9035) disclosed worksites, FY2026 Q4: up to 10 physical worksite rows per case with per-site worker counts and wages; worksite_seq is the within-case sequence in workbook order.",
@@ -381,16 +423,18 @@ def main() -> int:
                     source_url="https://www.dol.gov/agencies/eta/foreign-labor/performance",
                     license="Public domain (U.S. DOL public disclosure data)")
     build_columns_table(con, join_hints=join_hints)
-    export_dictionary(con, HERE / "DICTIONARY.md", intro=[
+    export_dictionary(con, out_dir / "DICTIONARY.md", intro=[
         "Source: [U.S. DOL OFLC public disclosure files](https://www.dol.gov/agencies/eta/foreign-labor/performance)",
         "Editions FY2026_Q4 and FY2025_Q4 are separate FY-cumulative releases; never union them as if disjoint.",
+        "The determination tables carry 97 of the 128 workbook columns. The employer contact person, employer phone, agent or attorney contact details and federal tax numbers are not included.",
     ], style="registry")
 
     rc = ck.report()
-    (HERE / "evidence").mkdir(exist_ok=True)
-    (HERE / "evidence" / "validation.json").write_text(json.dumps({
+    (out_dir / "evidence").mkdir(parents=True, exist_ok=True)
+    (out_dir / "evidence" / "validation.json").write_text(json.dumps({
         "built_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
-        "stats": {t: {"rows": s["rows"], "error_cells": s["error_cells"],
+        "stats": {t: {"rows": s["rows"], "columns_excluded": s["columns_excluded"],
+                      "error_cells": s["error_cells"],
                       "error_cell_refs": s["error_cell_refs"],
                       "trailing_empty_rows_dropped": s["trailing_empty_rows_dropped"]}
                   for t, s in stats.items()},

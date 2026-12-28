@@ -23,6 +23,13 @@ intro: |
   spans stored in the `editions` table). A case can legitimately appear in
   both editions when it had decisions in both reporting periods.
 
+  The determination tables carry 97 of the 128 columns in DOL's workbook:
+  employer names and business addresses, case status and dates, job
+  requirements, occupation codes, worksite, wage and determination fields.
+  Not included are the employer contact person, employer phone, agent or
+  attorney contact details, and federal tax numbers (FEINs). The `sources`
+  table gives the address and SHA-256 of each original workbook.
+
   Fields are preserved verbatim from the workbooks (including blanks,
   Excel error literals such as `#NAME?`, and zero-padded ZIP codes exactly
   as published); populated fields are never cast to NULL. OFLC decision

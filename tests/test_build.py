@@ -6,13 +6,20 @@ build), verbatim-preservation rules, typing, sequences and view identities.
 from __future__ import annotations
 
 import json
+import os
+import re
+import sys
 from pathlib import Path
 
 import duckdb
 import pytest
 
 HERE = Path(__file__).resolve().parents[1]
-DB = HERE / "data" / "dol_pwd.duckdb"
+OUT = Path(os.environ.get("DOL_PWD_OUT", HERE))
+DB = Path(os.environ.get("DOL_PWD_DB", HERE / "data" / "dol_pwd.duckdb"))
+sys.path.insert(0, str(HERE))
+
+from build_database import EXCLUDED_PW_COLS, split_columns  # noqa: E402
 
 TABLES = [
     "pw_determinations_fy2026q4", "pw_determinations_fy2025q4",
@@ -30,7 +37,7 @@ def con():
 
 @pytest.fixture(scope="module")
 def validation():
-    return json.loads((HERE / "evidence" / "validation.json").read_text())
+    return json.loads((OUT / "evidence" / "validation.json").read_text())
 
 
 def test_tables_present(con):
@@ -148,3 +155,34 @@ def test_sources_table_complete(con):
 def test_editions_cumulative_proof(con):
     rows = con.execute("SELECT edition, cumulative FROM editions ORDER BY 1").fetchall()
     assert rows == [("FY2025_Q4", True), ("FY2026_Q4", True)]
+
+
+def test_contact_and_tax_columns_are_absent_everywhere(con):
+    assert len(EXCLUDED_PW_COLS) == len(set(EXCLUDED_PW_COLS)) == 31
+    gone = set(EXCLUDED_PW_COLS)
+    names = {r[0] for r in con.execute("SELECT column_name FROM duckdb_columns()").fetchall()}
+    assert not names & gone
+    assert not [n for n in names if re.search(r"_poc_|agent_attorney|fein|phone|email", n)]
+    documented = {r[0] for r in con.execute('SELECT column_name FROM "_columns"').fetchall()}
+    assert "pwd_wage_rate" in documented and not documented & gone
+    text = (OUT / "DICTIONARY.md").read_text()
+    assert not [c for c in gone if c in text]
+
+
+def test_determination_column_counts(con):
+    for rel, n in (("pw_determinations_fy2026q4", 98), ("pw_determinations_fy2025q4", 98),
+                   ("v_pw_determinations", 99)):
+        cols = [r[1] for r in con.execute(f'PRAGMA table_info("{rel}")').fetchall()]
+        assert len(cols) == n, (rel, len(cols))
+        for c in ("employer_legal_business_name", "lawfirm_name_business_name", "type_of_representation",
+                  "case_number", "pwd_wage_rate", "primary_worksite_county", "source_row"):
+            assert c in cols, (rel, c)
+
+
+def test_a_changed_header_stops_the_build():
+    head = ["CASE_NUMBER", *(c.upper() for c in EXCLUDED_PW_COLS), "JOB_TITLE"]
+    assert split_columns(head, EXCLUDED_PW_COLS) == (["case_number", "job_title"], [0, 32])
+    with pytest.raises(ValueError, match="not in the workbook"):
+        split_columns(head[:-2] + ["JOB_TITLE"], EXCLUDED_PW_COLS)
+    with pytest.raises(ValueError, match="unreviewed"):
+        split_columns(head + ["EMPLOYER_POC_PHONE2"], EXCLUDED_PW_COLS)
